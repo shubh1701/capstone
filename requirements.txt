@@ -1,0 +1,4 @@
+semgrep
+transformers
+torch
+fpdf

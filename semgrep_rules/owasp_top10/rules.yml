@@ -1,0 +1,28 @@
+rules:
+  - id: python-sqli
+    pattern: cursor.execute($ARG)
+    message: "Possible SQL injection via unparameterized input"
+    languages: [python]
+    severity: ERROR
+
+  - id: js-eval-xss
+    pattern: eval($CODE)
+    message: "Use of eval may lead to XSS or remote code execution"
+    languages: [javascript]
+    severity: ERROR
+
+  - id: hardcoded-secret
+    pattern-either:
+      - pattern: API_KEY = $VAL
+      - pattern: SECRET_KEY = $VAL
+    message: "Hardcoded secret detected"
+    languages: [python]
+    severity: WARNING
+
+  - id: command-injection
+    pattern-either:
+      - pattern: os.system($ARG)
+      - pattern: subprocess.call($ARG)
+    message: "Possible command injection"
+    languages: [python]
+    severity: ERROR
